@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         Torn OC Role Restrictions
-// @namespace    https://xentac.github.io
-// @version      1.1
+// @name         Torn OC min CPR
+// @namespace    https://github.io
+// @version      0.9
 // @description  Highlight role restrictions and best roles in OC 2.0 (modified copy of "Torn OC Role Evaluator"). Well paired with https://greasyfork.org/en/scripts/526834-oc-success-chance-2-0.
 // @author       underko[3362751], xentac[3354782]
 // @match        https://www.torn.com/factions.php*
@@ -14,7 +14,7 @@
 
 (function () {
   "use strict";
- 
+
   let ocRoleInfluence = {
     "Pet Project": [
       { role: "Kidnapper", lower: 70 },
@@ -150,32 +150,32 @@
       { role: "Techie", lower: 70 },
     ],
   };
- 
+
   let crimeData = {};
   let previousTab = "none";
- 
+
   function classifyOcRoleInfluence(ocName, roleName) {
     const ocInfo = ocRoleInfluence[ocName];
     const roleData = ocInfo?.find((r) => r.role === roleName);
     const lower = roleData ? roleData.lower : 70;
     let upper = lower + 10;
- 
+
     if (ocInfo) {
       const roleLowers = ocInfo
         .map((role) => {
           return role.lower;
         })
         .sort();
- 
+
       // If our role is a low influence role, set the upper bound to the next highest lower bound if upper doesn't already pass it
       if (roleLowers[0] == lower && upper < roleLowers[1]) {
         upper = roleLowers[1];
       }
     }
- 
+
     return { lower, upper };
   }
- 
+
   function getFactionId() {
     let factionId = "";
     try {
@@ -183,7 +183,7 @@
       if (!ft.href) {
         return null;
       }
- 
+
       ft.href
         .split("#")[1]
         .split("&")
@@ -195,10 +195,10 @@
     } catch (e) {
       console.log("[OCRoleRestrictions] Couldn't extract faction id:", e);
     }
- 
+
     return factionId;
   }
- 
+
   function updateFactionRoleRestrictions(factionId, cb) {
     try {
       GM_xmlhttpRequest({
@@ -216,7 +216,7 @@
             );
             return cb();
           }
- 
+
           try {
             const result = JSON.parse(response.responseText);
             ocRoleInfluence = result;
@@ -236,17 +236,17 @@
       );
     }
   }
- 
+
   function processCrime(wrapper) {
     const ocId = wrapper.getAttribute("data-oc-id");
     if (!ocId || crimeData[ocId]) return;
- 
+
     const titleEl = wrapper.querySelector('p[class*="panelTitle__"]');
     if (!titleEl) return;
- 
+
     const crimeTitle = titleEl.textContent.trim();
     const roles = [];
- 
+
     const roleEls = wrapper.querySelectorAll('[class*="title__"]');
     roleEls.forEach((roleEl) => {
       const roleName = roleEl.textContent.trim();
@@ -259,11 +259,11 @@
           ? classifyOcRoleInfluence(crimeTitle, roleName)
           : { lower: 70, upper: 80 };
       roles.push({ role: roleName, chance, evaluation });
- 
+
       if (successEl && evaluation.lower) {
         successEl.textContent = `${chance}/${evaluation.lower}`;
       }
- 
+
       const slotHeader = roleEl.closest('button[class*="slotHeader__"]');
       if (slotHeader) {
         if (chance >= evaluation.upper) {
@@ -275,32 +275,32 @@
         }
       }
     });
- 
+
     crimeData[ocId] = { id: ocId, title: crimeTitle, roles };
   }
- 
+
   function setupMutationObserver(root) {
     const observer = new MutationObserver(() => {
       const tabTitle = document
         .querySelector('button[class*="active__"] span[class*="tabName__"]')
         ?.textContent.trim();
- 
+
       if (tabTitle !== "Recruiting" && tabTitle !== "Planning") return;
- 
+
       if (previousTab !== tabTitle) {
         crimeData = {};
         previousTab = tabTitle;
       }
- 
+
       const allCrimes = document.querySelectorAll('[class*="wrapper__"]');
       allCrimes.forEach((crimeNode) => {
         processCrime(crimeNode);
       });
     });
- 
+
     observer.observe(root, { childList: true, subtree: true });
   }
- 
+
   const factionId = getFactionId();
   const cb = () => {
     waitForKeyElements("#faction-crimes-root", (root) => {
@@ -315,7 +315,7 @@
     );
     cb();
   }
- 
+
   // Inserting dependency because Torn PDA can't handle @require
   // -- @version 1.3.0
   // -- @name waitForKeyElements.js (CoeJoder fork)
@@ -324,7 +324,7 @@
   // -- @author CoeJoder
   // -- @homepage https://github.com/CoeJoder/waitForKeyElements.js
   // -- @source https://raw.githubusercontent.com/CoeJoder/waitForKeyElements.js/master/waitForKeyElements.js
- 
+
   /**
    * A utility function for userscripts that detects and handles AJAXed content.
    *
@@ -372,7 +372,7 @@
       typeof selectorOrFunction === "function"
         ? selectorOrFunction()
         : document.querySelectorAll(selectorOrFunction);
- 
+
     var targetsFound = targetNodes && targetNodes.length > 0;
     if (targetsFound) {
       targetNodes.forEach(function (targetNode) {
@@ -388,7 +388,7 @@
         }
       });
     }
- 
+
     if (maxIntervals !== 0 && !(targetsFound && waitOnce)) {
       maxIntervals -= 1;
       setTimeout(function () {

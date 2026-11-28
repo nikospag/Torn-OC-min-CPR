@@ -8,7 +8,7 @@
 // @grant        GM_xmlhttpRequest
 // @connect      ://githubusercontent.com
 // @license      MIT
-// @downloadURL https://://githubusercontent.com/nikospag/Torn-OC-min-CPR/main/Torn-OC-min-CPR.user.js
+// @downloadURL https://githubusercontent.com/nikospag/Torn-OC-min-CPR/main/Torn-OC-min-CPR.user.js
 // @updateURL https://://githubusercontent.com/nikospag/Torn-OC-min-CPR/main/Torn-OC-min-CPR.user.js
 // ==/UserScript==
 

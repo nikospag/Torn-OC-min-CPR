@@ -14,7 +14,7 @@
 
 (function () {
   "use strict";
-
+ 
   let ocRoleInfluence = {
     "Pet Project": [
       { role: "Kidnapper", lower: 70 },
@@ -149,114 +149,33 @@
       { role: "Hacker", lower: 66 },
       { role: "Techie", lower: 70 },
     ],
-    "Manifest Cruelty": [
-      { role: "Hacker", lower: 65 },
-      { role: "Interrogator", lower: 71 },
-      { role: "Reviver", lower: 72 },
-      { role: "Cat Burglar", lower: 64 },
-    ],
-    "Gone Fission": [
-      { role: "Hijacker", lower: 71 },
-      { role: "Engineer", lower: 70 },
-      { role: "Pickpocket", lower: 70 },
-      { role: "Imitator", lower: 71 },
-      { role: "Bomber", lower: 70 },
-    ],
-    "Crane Reaction": [
-      { role: "Sniper", lower: 74 },
-      { role: "Lookout", lower: 71 },
-      { role: "Engineer", lower: 66 },
-      { role: "Bomber", lower: 71 },
-      { role: "Muscle #1", lower: 69 },
-      { role: "Muscle #2", lower: 66 },
-    ],
-    "Plucking the Lotus Petal": [
-      { role: "Robber #1", lower: 64 },
-      { role: "Hustler", lower: 64 },
-      { role: "Robber #2", lower: 70 },
-      { role: "Muscle", lower: 74 },
-    ],
-    "First Aid and Abet": [
-      { role: "Picklock", lower: 66 },
-      { role: "Decoy", lower: 68 },
-      { role: "Pickpocket", lower: 72 },
-    ],
-    "Window of Opportunity": [
-      { role: "Engineer", lower: 68 },
-      { role: "Looter #1", lower: 70 },
-      { role: "Looter #2", lower: 71 },
-      { role: "Muscle #1", lower: 71 },
-      { role: "Muscle #2", lower: 69 },
-    ],
-    "Thou Shalt Not Steal": [
-      { role: "Thief", lower: 65 },
-      { role: "Pickpocket", lower: 68 },
-      { role: "Picklock", lower: 74 },
-    ],
-    "Dish It Out": [
-      { role: "Assassin", lower: 73 },
-      { role: "Muscle", lower: 70 },
-      { role: "Saboteur #1", lower: 68 },
-      { role: "Saboteur #2", lower: 64 },
-      { role: "Engineer", lower: 67 },
-    ],
-    "Lock Stock": [
-      { role: "Assassin", lower: 73 },
-      { role: "Smuggler", lower: 69 },
-      { role: "Hacker", lower: 68 },
-      { role: "Muscle #1", lower: 68 },
-      { role: "Muscle #2", lower: 68 },
-    ],
-    "Hostile Takeover": [
-      { role: "Hacker", lower: 67 },
-      { role: "Engineer", lower: 70 },
-      { role: "Cat Burglar", lower: 70 },
-      { role: "Kidnapper", lower: 69 },
-      { role: "Negotiator", lower: 72 },
-      { role: "Muscle", lower: 69 },
-    ],
-    "Cleared for Takeoff": [
-      { role: "Imitator", lower: 71 },
-      { role: "Techie", lower: 68 },
-      { role: "Pickpocket", lower: 68 },
-      { role: "Lookout", lower: 64 },
-      { role: "Assassin", lower: 68 },
-      { role: "Interrogator", lower: 71 },
-    ],
-    "Ship Happens": [
-      { role: "Engineer", lower: 64 },
-      { role: "Interrogator", lower: 73 },
-      { role: "Hustler", lower: 70 },
-      { role: "Spy", lower: 72 },
-      { role: "Assassin", lower: 64 },
-    ],
   };
-
+ 
   let crimeData = {};
   let previousTab = "none";
-
+ 
   function classifyOcRoleInfluence(ocName, roleName) {
     const ocInfo = ocRoleInfluence[ocName];
     const roleData = ocInfo?.find((r) => r.role === roleName);
     const lower = roleData ? roleData.lower : 70;
     let upper = lower + 10;
-
+ 
     if (ocInfo) {
       const roleLowers = ocInfo
         .map((role) => {
           return role.lower;
         })
         .sort();
-
+ 
       // If our role is a low influence role, set the upper bound to the next highest lower bound if upper doesn't already pass it
       if (roleLowers[0] == lower && upper < roleLowers[1]) {
         upper = roleLowers[1];
       }
     }
-
+ 
     return { lower, upper };
   }
-
+ 
   function getFactionId() {
     let factionId = "";
     try {
@@ -264,7 +183,7 @@
       if (!ft.href) {
         return null;
       }
-
+ 
       ft.href
         .split("#")[1]
         .split("&")
@@ -276,10 +195,10 @@
     } catch (e) {
       console.log("[OCRoleRestrictions] Couldn't extract faction id:", e);
     }
-
+ 
     return factionId;
   }
-
+ 
   function updateFactionRoleRestrictions(factionId, cb) {
     try {
       GM_xmlhttpRequest({
@@ -297,7 +216,7 @@
             );
             return cb();
           }
-
+ 
           try {
             const result = JSON.parse(response.responseText);
             ocRoleInfluence = result;
@@ -317,17 +236,17 @@
       );
     }
   }
-
+ 
   function processCrime(wrapper) {
     const ocId = wrapper.getAttribute("data-oc-id");
     if (!ocId || crimeData[ocId]) return;
-
+ 
     const titleEl = wrapper.querySelector('p[class*="panelTitle__"]');
     if (!titleEl) return;
-
+ 
     const crimeTitle = titleEl.textContent.trim();
     const roles = [];
-
+ 
     const roleEls = wrapper.querySelectorAll('[class*="title__"]');
     roleEls.forEach((roleEl) => {
       const roleName = roleEl.textContent.trim();
@@ -340,11 +259,11 @@
           ? classifyOcRoleInfluence(crimeTitle, roleName)
           : { lower: 70, upper: 80 };
       roles.push({ role: roleName, chance, evaluation });
-
+ 
       if (successEl && evaluation.lower) {
         successEl.textContent = `${chance}/${evaluation.lower}`;
       }
-
+ 
       const slotHeader = roleEl.closest('button[class*="slotHeader__"]');
       if (slotHeader) {
         if (chance >= evaluation.upper) {
@@ -356,32 +275,32 @@
         }
       }
     });
-
+ 
     crimeData[ocId] = { id: ocId, title: crimeTitle, roles };
   }
-
+ 
   function setupMutationObserver(root) {
     const observer = new MutationObserver(() => {
       const tabTitle = document
         .querySelector('button[class*="active__"] span[class*="tabName__"]')
         ?.textContent.trim();
-
+ 
       if (tabTitle !== "Recruiting" && tabTitle !== "Planning") return;
-
+ 
       if (previousTab !== tabTitle) {
         crimeData = {};
         previousTab = tabTitle;
       }
-
+ 
       const allCrimes = document.querySelectorAll('[class*="wrapper__"]');
       allCrimes.forEach((crimeNode) => {
         processCrime(crimeNode);
       });
     });
-
+ 
     observer.observe(root, { childList: true, subtree: true });
   }
-
+ 
   const factionId = getFactionId();
   const cb = () => {
     waitForKeyElements("#faction-crimes-root", (root) => {
@@ -396,7 +315,7 @@
     );
     cb();
   }
-
+ 
   // Inserting dependency because Torn PDA can't handle @require
   // -- @version 1.3.0
   // -- @name waitForKeyElements.js (CoeJoder fork)
@@ -405,7 +324,7 @@
   // -- @author CoeJoder
   // -- @homepage https://github.com/CoeJoder/waitForKeyElements.js
   // -- @source https://raw.githubusercontent.com/CoeJoder/waitForKeyElements.js/master/waitForKeyElements.js
-
+ 
   /**
    * A utility function for userscripts that detects and handles AJAXed content.
    *
@@ -453,7 +372,7 @@
       typeof selectorOrFunction === "function"
         ? selectorOrFunction()
         : document.querySelectorAll(selectorOrFunction);
-
+ 
     var targetsFound = targetNodes && targetNodes.length > 0;
     if (targetsFound) {
       targetNodes.forEach(function (targetNode) {
@@ -469,7 +388,7 @@
         }
       });
     }
-
+ 
     if (maxIntervals !== 0 && !(targetsFound && waitOnce)) {
       maxIntervals -= 1;
       setTimeout(function () {

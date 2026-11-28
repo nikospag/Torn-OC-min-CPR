@@ -6,7 +6,7 @@
 // @author       underko[3362751], xentac[3354782]
 // @match        https://www.torn.com/factions.php*
 // @grant        GM_xmlhttpRequest
-// @connect      ://githubusercontent.com
+// @connect      https://githubusercontent.com
 // @license      MIT
 // @downloadURL https://github.com/nikospag/Torn-OC-min-CPR/raw/refs/heads/main/Torn-OC-min-CPR.user.js
 // @updateURL https://github.com/nikospag/Torn-OC-min-CPR/raw/refs/heads/main/Torn-OC-min-CPR.user.js

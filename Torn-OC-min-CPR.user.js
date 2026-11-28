@@ -1,15 +1,15 @@
 // ==UserScript==
 // @name         Torn OC min CPR
-// @namespace    https://xentac.github.io
+// @namespace    https://github.io
 // @version      1.1
 // @description  Highlight role restrictions and best roles in OC 2.0 (modified copy of "Torn OC Role Evaluator"). Well paired with https://greasyfork.org/en/scripts/526834-oc-success-chance-2-0.
 // @author       underko[3362751], xentac[3354782]
 // @match        https://www.torn.com/factions.php*
 // @grant        GM_xmlhttpRequest
-// @connect      raw.githubusercontent.com
+// @connect      ://githubusercontent.com
 // @license      MIT
-// @downloadURL https://github.com/nikospag/Torn-OC-min-CPR/raw/refs/heads/main/Torn-OC-min-CPR.user.js
-// @updateURL https://github.com/nikospag/Torn-OC-min-CPR/raw/refs/heads/main/Torn-OC-min-CPR.user.js
+// @downloadURL https://://githubusercontent.com/nikospag/Torn-OC-min-CPR/main/Torn-OC-min-CPR.user.js
+// @updateURL https://://githubusercontent.com/nikospag/Torn-OC-min-CPR/main/Torn-OC-min-CPR.user.js
 // ==/UserScript==
 
 (function () {

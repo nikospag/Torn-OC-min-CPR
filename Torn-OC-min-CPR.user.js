@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Torn OC min CPR
 // @namespace    https://github.io
-// @version      0.9
+// @version      1.1
 // @description  Highlight role restrictions and best roles in OC 2.0 (modified copy of "Torn OC Role Evaluator"). Well paired with https://greasyfork.org/en/scripts/526834-oc-success-chance-2-0.
 // @author       underko[3362751], xentac[3354782]
 // @match        https://www.torn.com/factions.php*
@@ -148,6 +148,87 @@
       { role: "Pickpocket", lower: 75 },
       { role: "Hacker", lower: 66 },
       { role: "Techie", lower: 70 },
+    ],
+    "Manifest Cruelty": [
+      { role: "Hacker", lower: 65 },
+      { role: "Interrogator", lower: 71 },
+      { role: "Reviver", lower: 72 },
+      { role: "CatBurglar", lower: 64 },
+    ],
+    "Gone Fission": [
+      { role: "Hijacker", lower: 71 },
+      { role: "Engineer", lower: 70 },
+      { role: "Pickpocket", lower: 70 },
+      { role: "Imitator", lower: 71 },
+      { role: "Bomber", lower: 70 },
+    ],
+    "Crane Reaction": [
+      { role: "Sniper", lower: 74 },
+      { role: "Lookout", lower: 71 },
+      { role: "Engineer", lower: 66 },
+      { role: "Bomber", lower: 71 },
+      { role: "Muscle #1", lower: 69 },
+      { role: "Muscle #2", lower: 66 },
+    ],
+    "Plucking the Lotus Petal": [
+      { role: "Robber #1", lower: 64 },
+      { role: "Hustler", lower: 64 },
+      { role: "Robber #2", lower: 70 },
+      { role: "Muscle", lower: 74 },
+    ],
+    "First Aid and Abet": [
+      { role: "Picklock", lower: 66 },
+      { role: "Decoy", lower: 68 },
+      { role: "Pickpocket", lower: 72 },
+    ],
+    "Window of Opportunity": [
+      { role: "Engineer", lower: 68 },
+      { role: "Looter #1", lower: 70 },
+      { role: "Looter #2", lower: 71 },
+      { role: "Muscle #1", lower: 71 },
+      { role: "Muscle #2", lower: 69 },
+    ],
+    "Thou Shalt Not Steal": [
+      { role: "Thief", lower: 65 },
+      { role: "Pickpocket", lower: 68 },
+      { role: "Picklock", lower: 74 },
+    ],
+    "Dish It Out": [
+      { role: "Assassin", lower: 73 },
+      { role: "Muscle", lower: 70 },
+      { role: "Saboteur #1", lower: 68 },
+      { role: "Saboteur #2", lower: 64 },
+      { role: "Engineer", lower: 67 },
+    ],
+    "Lock Stock": [
+      { role: "Assassin", lower: 73 },
+      { role: "Smuggler", lower: 69 },
+      { role: "Hacker", lower: 68 },
+      { role: "Muscle #1", lower: 68 },
+      { role: "Muscle #2", lower: 68 },
+    ],
+    "Hostile Takeover": [
+      { role: "Hacker", lower: 67 },
+      { role: "Engineer", lower: 70 },
+      { role: "CatBurglar", lower: 70 },
+      { role: "Kidnapper", lower: 69 },
+      { role: "Negotiator", lower: 72 },
+      { role: "Muscle", lower: 69 },
+    ],
+    "Cleared for Takeoff": [
+      { role: "Imitator", lower: 71 },
+      { role: "Techie", lower: 68 },
+      { role: "Pickpocket", lower: 68 },
+      { role: "Lookout", lower: 64 },
+      { role: "Assassin", lower: 68 },
+      { role: "Interrogator", lower: 71 },
+    ],
+    "Ship Happens": [
+      { role: "Engineer", lower: 64 },
+      { role: "Interrogator", lower: 73 },
+      { role: "Hustler", lower: 70 },
+      { role: "Spy", lower: 72 },
+      { role: "Assassin", lower: 64 },
     ],
   };
 

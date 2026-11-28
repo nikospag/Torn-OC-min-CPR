@@ -153,7 +153,7 @@
       { role: "Hacker", lower: 65 },
       { role: "Interrogator", lower: 71 },
       { role: "Reviver", lower: 72 },
-      { role: "CatBurglar", lower: 64 },
+      { role: "Cat Burglar", lower: 64 },
     ],
     "Gone Fission": [
       { role: "Hijacker", lower: 71 },
@@ -210,7 +210,7 @@
     "Hostile Takeover": [
       { role: "Hacker", lower: 67 },
       { role: "Engineer", lower: 70 },
-      { role: "CatBurglar", lower: 70 },
+      { role: "Cat Burglar", lower: 70 },
       { role: "Kidnapper", lower: 69 },
       { role: "Negotiator", lower: 72 },
       { role: "Muscle", lower: 69 },
